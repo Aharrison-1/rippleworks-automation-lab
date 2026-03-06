@@ -1,0 +1,15 @@
+def get_usd_balance(client, wallet):
+    from xrpl.models.requests import AccountLines
+    try:
+        response = client.request(AccountLines(account=wallet.address))
+        lines = response.result.get("lines", [])
+        for line in lines:
+            if line["currency"] == "USD":
+                balance = float(line["balance"])
+                log(f"USD balance: {balance:.4f}")
+                return balance
+        log("USD balance: 0.0000 (no trust line funded yet)")
+        return 0.0
+    except Exception as e:
+        log(f"Error fetching USD balance: {e}")
+        return 0.0
