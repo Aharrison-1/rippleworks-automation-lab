@@ -41,15 +41,6 @@ BASE_CURRENCY  = "XRP"
 QUOTE_CURRENCY = TRADING_PAIRS[ACTIVE_PAIR]["quote_currency"]
 QUOTE_ISSUER   = TRADING_PAIRS[ACTIVE_PAIR]["quote_issuer"]
 
-CURRENCY_DISPLAY_NAMES = {
-    "USD":                                         "USD",
-    "534F4C4F00000000000000000000000000000000":    "SOLO",
-    "BXE":                                         "BXE",
-    "MAG":                                         "MAG",
-    "46555A5A59000000000000000000000000000000":    "FUZZY",
-    "43504C0000000000000000000000000000000000":    "CPL",
-}
-
 # 0 = XRP/USD  |  1 = XRP/SOLO  |  2 = XRP/BXE  |  3 = XRP/MAG
 ACTIVE_PAIR = 1
 # --- Inventory Targets (how much token to hold as working float) ---
@@ -67,12 +58,14 @@ INVENTORY_AGGRESSION = 1.5
 BASE_CURRENCY  = "XRP"
 QUOTE_CURRENCY = TRADING_PAIRS[ACTIVE_PAIR]["quote_currency"]
 QUOTE_ISSUER   = TRADING_PAIRS[ACTIVE_PAIR]["quote_issuer"]
-# Human readable names for hex currency codes
+# Human readable names — keys must exactly match TRADING_PAIRS currency strings
 CURRENCY_DISPLAY_NAMES = {
+    "USD":                                      "USD",
     "534F4C4F00000000000000000000000000000000": "SOLO",
-    "425845000000000000000000000000000000000": "BXE",
-    "4D414700000000000000000000000000000000": "MAG",
-    "USD": "USD"
+    "BXE":                                      "BXE",
+    "MAG":                                      "MAG",
+    "46555A5A59000000000000000000000000000000": "FUZZY",
+    "43504C0000000000000000000000000000000000": "CPL",
 }
 
 # --- Strategy ---

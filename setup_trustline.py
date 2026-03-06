@@ -20,7 +20,7 @@ TRUST_LINES = [
     },
     {
         "name": "SOLO (Sologenic)",
-        "currency": "534F4C4F00000000000000000000000000000000",
+        "currency": "SOLO",
         "issuer": "rsoLo2S1kiGeCcn6hCUXVrCpGMWLrRrLZz",
         "limit": "10000"
     },
@@ -35,7 +35,19 @@ TRUST_LINES = [
         "currency": "MAG",
         "issuer": "rXmagwMmnFtVet3uL26Q2iwk287SRvVMJ",
         "limit": "10000"
-    }
+    },
+    {
+        "name": "FUZZY (FuzzyBear)",
+        "currency": "FUZZY",
+        "issuer": "rhCAT4hRdi2Y9puNdkpMzxrdKa5wkppR62",
+        "limit": "10000"
+    },
+    {
+        "name": "PHNIX (Phoenix)",
+        "currency": "PHNIX",
+        "issuer": "rDFXbW2ZZCG5WgPtqwNiA2xZokLMm9ivmN",
+        "limit": "10000"
+    },
 ]
 
 print("\n=== Setting Up Trust Lines ===\n")

@@ -1,2 +1,5 @@
-xrpl-py
+xrpl-py>=2.0.0,<3.0.0
 python-dotenv
+flask
+pandas
+numpy

@@ -1,8 +1,11 @@
 from xrpl.clients import WebsocketClient
 from xrpl.wallet import Wallet
 from xrpl.models.requests import AccountInfo, AccountOffers, BookOffers, AccountLines
+from xrpl.models.currencies.issued_currency import IssuedCurrency
+from xrpl.models.currencies.xrp import XRP
 from dotenv import load_dotenv
 import os
+
 
 load_dotenv()
 
@@ -24,6 +27,7 @@ def mask_address(address):
 def run_connection_test():
     print("\n=== XRPL Connection Test ===\n")
 
+
     with WebsocketClient(WS_URL) as client:
 
         wallet = Wallet.from_seed(BOT_SEED)
@@ -34,7 +38,6 @@ def run_connection_test():
         print(f"✅ XRP Balance:   {xrp_balance:.4f} XRP\n")
 
         print("--- Token Balances ---")
-        from xrpl.models.requests import AccountLines
         lines_resp = client.request(AccountLines(account=wallet.address))
         trust_lines = lines_resp.result.get("lines", [])
 
@@ -46,8 +49,11 @@ def run_connection_test():
                     break
             try:
                 book = client.request(BookOffers(
-                    taker_gets={"currency": "XRP"},
-                    taker_pays={"currency": token["currency"], "issuer": token["issuer"]},
+                    taker_gets=XRP(),
+                    taker_pays=IssuedCurrency(
+                        currency=token["currency"],
+                        issuer=token["issuer"]
+                    ),
                     limit=5
                 ))
                 offers = book.result.get("offers", [])
@@ -61,8 +67,8 @@ def run_connection_test():
                 print(f"  {token['name']:<6}  {balance:>14.4f} {token['name']:<6}  |  error: {e}")
 
         print()
-        offers = client.request(AccountOffers(account=wallet.address))
-        open_orders = offers.result.get("offers", [])
+        offers_resp = client.request(AccountOffers(account=wallet.address))
+        open_orders = offers_resp.result.get("offers", [])
         print(f"✅ Open orders:   {len(open_orders)}")
         print("\n=== Connection test complete. ===\n")
 
